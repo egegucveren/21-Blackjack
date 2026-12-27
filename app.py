@@ -82,23 +82,39 @@ class MainWindow(QMainWindow):
         self.end_round()
 
     def on_new_round(self):
+        # Runs when the player clicks New Round
+
+        # Reset the game
         self.game.new_round()
+
+        # Set up the screen for the new round
         self.new_round_setup()
 
     # HELPER METHODS
 
     def clear_layout(self, layout):
         # Remove all widgets from a layout
+        # Remove all the cards from a layout
+
+        # Keep going until the layout is empty
         while layout.count():
+            # Take out the first item
             item = layout.takeAt(0)
+            # Get the card inside the item
             widget = item.widget()
+            # Delete the card if there is one
             if widget:
                 widget.deleteLater()
 
     def add_card(self, layout, card_text):
         # Create a QLabel showing the card value and add it to the chosen layout.
+        # Make a label with the card text on it
         label = QLabel(card_text)
+
+        # Put the card on the screen
         layout.addWidget(label)
+
+        # Mark it as a card for the stylesheet
         label.setProperty("card", True)
 
     def update_dealer_cards(self, full=False):
