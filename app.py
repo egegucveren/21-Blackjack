@@ -87,18 +87,43 @@ class MainWindow(QMainWindow):
 
     def new_round_setup(self):
         # TODO: Prepare a fresh visual layout
+        # Get the screen ready for a new round
+
+        # Remove the cards from the last round
+        self.clear_layout(self.playerCardsLayout)
+        self.clear_layout(self.dealerCardsLayout)
 
         # TODO: update relevant labels (reset dealer and player totals)
+        # Clear the old result
+        self.resultLabel.setText("")
 
         # TODO: display new cards for dealers and players
+        # Deal the first cards
+        self.game.deal_initial_cards()
+
+        # Show each of the player's cards
+        for card in self.game.player_hand:
+            self.add_card(self.playerCardsLayout, card)
+
+        # Show the dealer's cards, with the first one hidden
+        self.update_dealer_cards()
+
+        # Show the player's starting total
+        self.playerTotalLabel.setText("Total: " + str(self.game.player_total()))
 
         # TODO: enable buttons for Stand and Hit - Remove pass when complete
         pass
+        # Turn the buttons on so the player can play
+        self.hitButton.setEnabled(True)
+        self.standButton.setEnabled(True)
 
 
     def end_round(self):
         # TODO: Disable button actions after the round ends. Remove pass when complete
         pass
+        # The round is over, so turn off Hit and Stand
+        self.hitButton.setEnabled(False)
+        self.standButton.setEnabled(False)
 
 
 # complete
