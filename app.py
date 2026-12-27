@@ -31,7 +31,13 @@ class MainWindow(QMainWindow):
 
         #  TODO: Add widgets to layout
 
-        #  TODO: Trigger a new layout with a new round
+        # connect each button to the method it should run
+        self.hitButton.clicked.connect(self.on_hit)
+        self.standButton.clicked.connect(self.on_stand)
+        self.newRoundButton.clicked.connect(self.on_new_round)
+
+        # Start the first round when the app opens
+        self.new_round_setup()
 
 
     # BUTTON ACTIONS
