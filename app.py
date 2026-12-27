@@ -38,16 +38,48 @@ class MainWindow(QMainWindow):
 
     def on_hit(self):
         # Player takes a card
+        # Runs when the player clicks Hit
+
+        # Get one new card from the game
         card = self.game.player_hit()
+
+        # Stop if the round is already over
+        if card is None:
+            return
+
+        # Show the new card on the screen
         self.add_card(self.playerCardsLayout, card)
 
+        # Update the player total
+        self.playerTotalLabel.setText("Total: " + str(self.game.player_total()))
+
+        # Player loses if the total is over 21
         if self.game.player_total() > 21:
           # TODO: what should happen if a player goes over 21? Remove pass when complete
           pass
+          # Show the hidden dealer card
+          self.update_dealer_cards(full=True)
+          # Show who won
+          self.resultLabel.setText(str(self.game.state.result))
+          # Turn off the buttons
+          self.end_round()
 
     def on_stand(self):
         # TODO: Player ends turn; dealer reveals their hidden card and plays. Remove pass when complete
         pass
+        # Runs when the player clicks Stand
+
+        # Dealer takes their turn
+        self.game.play_dealer_turn()
+
+        # Show all the dealer cards
+        self.update_dealer_cards(full=True)
+
+        # Show who won
+        self.resultLabel.setText(str(self.game.state.result))
+
+        # Turn off the buttons
+        self.end_round()
 
     def on_new_round(self):
         self.game.new_round()
@@ -71,25 +103,35 @@ class MainWindow(QMainWindow):
 
     def update_dealer_cards(self, full=False):
         # Show dealer cards; hide the first card until revealed
+        # Show all the cards only when full is True
+
+        # Remove the old cards first
         self.clear_layout(self.dealerCardsLayout)
 
+        # Go through the dealer cards one by one
         for i, card in enumerate(self.game.dealer_hand):
             if i == 0 and not full:
+                # Hide the first card
                 self.add_card(self.dealerCardsLayout, "??")   # face-down
             else:
+                # Show the card
                 self.add_card(self.dealerCardsLayout, card)
 
         # TODO: update relevant labels in response to dealer actions. Remove pass when complete
         if full:
             pass
+            # Show the full dealer total
+            self.dealerTotalLabel.setText("Total: " + str(self.game.dealer_total()))
         else:
             pass
+            # Show the total of the visible cards only
+            self.dealerTotalLabel.setText("Total: " + str(self.game.dealer_visible_total()))
 
     def new_round_setup(self):
         # TODO: Prepare a fresh visual layout
         # Get the screen ready for a new round
 
-        # Remove the cards from the last round
+        # Remove the old cards
         self.clear_layout(self.playerCardsLayout)
         self.clear_layout(self.dealerCardsLayout)
 
@@ -101,19 +143,19 @@ class MainWindow(QMainWindow):
         # Deal the first cards
         self.game.deal_initial_cards()
 
-        # Show each of the player's cards
+        # Show the player cards
         for card in self.game.player_hand:
             self.add_card(self.playerCardsLayout, card)
 
-        # Show the dealer's cards, with the first one hidden
+        # Show the dealer cards with the first one hidden
         self.update_dealer_cards()
 
-        # Show the player's starting total
+        # Show the player total
         self.playerTotalLabel.setText("Total: " + str(self.game.player_total()))
 
         # TODO: enable buttons for Stand and Hit - Remove pass when complete
         pass
-        # Turn the buttons on so the player can play
+        # Turn on the buttons
         self.hitButton.setEnabled(True)
         self.standButton.setEnabled(True)
 
@@ -121,7 +163,7 @@ class MainWindow(QMainWindow):
     def end_round(self):
         # TODO: Disable button actions after the round ends. Remove pass when complete
         pass
-        # The round is over, so turn off Hit and Stand
+        # Turn off Hit and Stand when the round ends
         self.hitButton.setEnabled(False)
         self.standButton.setEnabled(False)
 
