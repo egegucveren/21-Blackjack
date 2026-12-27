@@ -4,6 +4,7 @@ import sys
 
 # this project should use a modular approach - try to keep UI logic and game logic separate
 from game_logic import Game21
+from game_state import Result
 
 class MainWindow(QMainWindow):
 
@@ -191,6 +192,25 @@ class MainWindow(QMainWindow):
         # Turn off Hit and Stand when the round ends
         self.hitButton.setEnabled(False)
         self.standButton.setEnabled(False)
+        # if the player won or the dealer went bust, the outcome is win
+        if self.game.state.result == Result.PLAYER_WIN or self.game.state.result == Result.DEALER_BUST:
+            outcome = "win"
+        # otherwise if the dealer won or the player went bust the outcome is lose
+        elif self.game.state.result == Result.DEALER_WIN or self.game.state.result == Result.PLAYER_BUST:
+            outcome = "lose"
+        # anything left must be a tie so the outcome is push
+        else:
+            outcome = "push"
+            
+        #sets the result labels outcome property to win lose or push so the stylesheet can pick the right colour
+        self.resultLabel.setProperty("outcome", outcome)
+        
+        # clears the style currently applied to the result label
+        self.resultLabel.style().unpolish(self.resultLabel)
+        
+        # reapplies the stylesheet to the result label so it shows the colour for the new outcome
+        self.resultLabel.style().polish(self.resultLabel)
+        
         # It changes the turn labels text to Round over
         self.turnLabel.setText("Round over")
 
