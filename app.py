@@ -180,6 +180,9 @@ class MainWindow(QMainWindow):
         # Turn on the buttons
         self.hitButton.setEnabled(True)
         self.standButton.setEnabled(True)
+        
+        # Informs the player that it's their turn on the turn label
+        self.turnLabel.setText("Your turn")
 
 
     def end_round(self):
@@ -188,6 +191,8 @@ class MainWindow(QMainWindow):
         # Turn off Hit and Stand when the round ends
         self.hitButton.setEnabled(False)
         self.standButton.setEnabled(False)
+        # It changes the turn labels text to Round over
+        self.turnLabel.setText("Round over")
 
 
 # complete
