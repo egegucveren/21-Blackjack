@@ -161,6 +161,13 @@ class MainWindow(QMainWindow):
         # TODO: update relevant labels (reset dealer and player totals)
         # Clear the old result
         self.resultLabel.setText("")
+        
+        # clears the outcome property so the last round's colour is removed
+        self.resultLabel.setProperty("outcome", "")
+        # clears the style currently applied to the result label
+        self.resultLabel.style().unpolish(self.resultLabel)
+        # reapplies the stylesheet so the label goes back to its normal look
+        self.resultLabel.style().polish(self.resultLabel)
 
         # TODO: display new cards for dealers and players
         # Deal the first cards
