@@ -1,6 +1,7 @@
 from PyQt6.QtWidgets import QApplication, QMainWindow, QLabel
 from PyQt6.QtCore import Qt
 import sys
+import os
 
 # this project should use a modular approach - try to keep UI logic and game logic separate
 from game_logic import Game21
@@ -226,7 +227,13 @@ class MainWindow(QMainWindow):
 
 if __name__ == '__main__':
     app = QApplication(sys.argv)
-
+    # find the folder that app.py is in
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    # build the path to assets/styles.qss inside that folder
+    style_path = os.path.join(base_dir, "assets", "styles.qss")
+    # open the stylesheet and apply it to the whole app
+    with open(style_path, encoding="utf-8") as f:
+        app.setStyleSheet(f.read())
     # macOS only fix for icons appearing
     app.setAttribute(Qt.ApplicationAttribute.AA_DontShowIconsInMenus, False)
 
