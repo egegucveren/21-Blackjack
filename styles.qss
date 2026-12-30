@@ -1,17 +1,38 @@
 /* Main window */
 
 QMainWindow {
-    background-color: honeydew;
+    background-color: darkslategray;
+}
+
+QWidget#mainPanel {
+    background-color: darkslategray;
+}
+
+QWidget#tablePanel {
+    background-color: darkgreen;
+    border: 2px solid darkkhaki;
+    border-radius: 25px;
 }
 
 QLabel {
-    color: black;
+    color: white;
     font-size: 16px;
 }
 
 QLabel#title {
-    color: darkgreen;
+    color: gold;
     font-size: 28px;
+    font-weight: bold;
+}
+
+QLabel#handName {
+    color: ivory;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+QLabel#scoreLabel {
+    font-size: 14px;
     font-weight: bold;
 }
 
@@ -21,7 +42,7 @@ QLabel#redCard {
     background-color: ivory;
     color: darkred;
     font-size: 24px;
-    border: 2px solid gray;
+    border: 2px solid silver;
     border-radius: 8px;
 }
 
@@ -29,7 +50,7 @@ QLabel#blackCard {
     background-color: ivory;
     color: black;
     font-size: 24px;
-    border: 2px solid gray;
+    border: 2px solid silver;
     border-radius: 8px;
 }
 
@@ -37,7 +58,7 @@ QLabel#hiddenCard {
     background-color: darkslategray;
     color: white;
     font-size: 24px;
-    border: 2px solid white;
+    border: 2px solid darkkhaki;
     border-radius: 8px;
 }
 
@@ -49,16 +70,16 @@ QPushButton {
     font-size: 16px;
     font-weight: bold;
     padding: 10px;
-    border: 2px solid transparent;
-    border-radius: 6px;
+    border: 2px solid darkkhaki;
+    border-radius: 8px;
 }
 
 QPushButton:hover {
-    background-color: darkolivegreen;
+    background-color: darkgreen;
 }
 
 QPushButton:focus {
-    border: 2px solid gold;
+    border: 2px solid ivory;
 }
 
 QPushButton#hitButton {
@@ -74,40 +95,59 @@ QPushButton#hitButton:focus {
     border: 2px solid black;
 }
 
+QPushButton#standButton:hover {
+    background-color: dimgray;
+}
+
+QPushButton#standButton:pressed {
+    background-color: black;
+}
+
+QPushButton#newRoundButton {
+    background-color: black;
+    color: white;
+}
+
+QPushButton#newRoundButton:hover {
+    background-color: black;
+}
+
+QPushButton#newRoundButton:pressed {
+    background-color: black;
+}
+
 QPushButton:disabled,
-QPushButton#hitButton:disabled {
+QPushButton#hitButton:disabled,
+QPushButton#standButton:disabled {
     background-color: lightgray;
     color: dimgray;
 }
 
-/* Dark mode */
+/* Game feedback */
 
-QMainWindow#darkWindow {
-    background-color: darkgreen;
+QLabel#turnLabel {
+    color: gold;
+    font-weight: bold;
 }
 
-QMainWindow#darkWindow QLabel {
+QLabel#resultLabel {
     color: white;
+    font-weight: bold;
 }
 
-QMainWindow#darkWindow QLabel#title {
+QLabel#resultLabel[outcome="win"] {
+    color: palegreen;
+}
+
+QLabel#resultLabel[outcome="lose"] {
+    color: lightsalmon;
+}
+
+QLabel#resultLabel[outcome="push"] {
     color: gold;
 }
 
-QMainWindow#darkWindow QLabel#redCard {
-    color: darkred;
-}
-
-QMainWindow#darkWindow QLabel#blackCard {
-    color: black;
-}  
-QWidget#mainPanel {
-    background-color: honeydew;
-}
-
-QMainWindow#darkWindow QWidget#mainPanel {
-    background-color: darkgreen;
-}
+/* Card area */
 
 QScrollArea {
     background-color: transparent;
@@ -120,4 +160,92 @@ QWidget#cardContainer {
 
 QWidget#qt_scrollarea_viewport {
     background-color: transparent;
+}
+
+/* Light mode */
+
+QMainWindow#lightWindow {
+    background-color: #849291;
+}
+
+QMainWindow#lightWindow QWidget#mainPanel {
+    background-color: #849291;
+}
+
+QMainWindow#lightWindow QWidget#tablePanel {
+    background-color: #527673;
+    border: 2px solid #324E4B;
+}
+
+QMainWindow#lightWindow QLabel {
+    color: white;
+}
+
+QMainWindow#lightWindow QLabel#title {
+    color: white;
+}
+
+QMainWindow#lightWindow QLabel#scoreLabel {
+    color: #172B29;
+}
+
+QMainWindow#lightWindow QLabel#redCard {
+    background-color: #E4E6DD;
+    color: darkred;
+}
+
+QMainWindow#lightWindow QLabel#blackCard {
+    background-color: #E4E6DD;
+    color: black;
+}
+
+QMainWindow#lightWindow QLabel#hiddenCard {
+    background-color: #293D37;
+    color: white;
+}
+
+QMainWindow#lightWindow QLabel#resultLabel[outcome="win"] {
+    background-color: #344D4B;
+    color: palegreen;
+}
+
+QMainWindow#lightWindow QLabel#resultLabel[outcome="lose"] {
+    background-color: #344D4B;
+    color: mistyrose;
+}
+
+QMainWindow#lightWindow QLabel#resultLabel[outcome="push"] {
+    background-color: #344D4B;
+    color: lemonchiffon;
+}
+
+QMainWindow#lightWindow QPushButton#hitButton {
+    background-color: #D2B66F;
+    color: black;
+}
+
+QMainWindow#lightWindow QPushButton#hitButton:hover {
+    background-color: #B89B55;
+}
+
+QMainWindow#lightWindow QPushButton#hitButton:pressed {
+    background-color: #A88A43;
+}
+
+QMainWindow#lightWindow QPushButton#standButton {
+    background-color: #344D4B;
+}
+
+QMainWindow#lightWindow QPushButton#standButton:hover {
+    background-color: dimgray;
+}
+
+QMainWindow#lightWindow QPushButton#standButton:pressed {
+    background-color: black;
+}
+
+QMainWindow#lightWindow QPushButton#hitButton:disabled,
+QMainWindow#lightWindow QPushButton#standButton:disabled {
+    background-color: lightgray;
+    color: dimgray;
 }

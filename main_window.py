@@ -1,9 +1,8 @@
-import sys
 import os
 
 from PyQt6.QtWidgets import (
-    QApplication, QMainWindow, QWidget, QLabel,
-    QPushButton, QVBoxLayout, QHBoxLayout, QScrollArea
+    QMainWindow, QWidget, QLabel, QPushButton,
+    QVBoxLayout, QHBoxLayout, QScrollArea
 )
 
 from PyQt6.QtCore import Qt
@@ -14,9 +13,9 @@ class MainWindow(QMainWindow):
 
     def initUI(self):
 
-        self.setWindowTitle("Blackjack 21")
-        self.resize(700, 560)
-        self.setMinimumSize(420, 500)
+        self.setWindowTitle("Blackjack")
+        self.resize(750, 650)
+        self.setMinimumSize(440, 620)
 
         gamePanel = QWidget()
         gamePanel.setObjectName("mainPanel")
@@ -25,58 +24,86 @@ class MainWindow(QMainWindow):
         screenLayout = QVBoxLayout()
         gamePanel.setLayout(screenLayout)
 
-        screenLayout.setContentsMargins(20, 15, 20, 15)
-        screenLayout.setSpacing(10)
+        screenLayout.setContentsMargins(12, 12, 12, 12)
+        screenLayout.setSpacing(8)
 
         topRow = QHBoxLayout()
 
-        heading = QLabel("BLACKJACK 21")
+        emptySpace = QWidget()
+        emptySpace.setFixedWidth(120)
+
+        heading = QLabel("Blackjack")
         heading.setObjectName("title")
+        heading.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
         self.themeButton = QPushButton("Light Mode")
+        self.themeButton.setFixedWidth(120)
         self.themeButton.clicked.connect(self.change_theme)
 
-        topRow.addWidget(heading)
-        topRow.addStretch()
+        topRow.addWidget(emptySpace)
+        topRow.addWidget(heading, 1)
         topRow.addWidget(self.themeButton)
 
         screenLayout.addLayout(topRow)
 
-        dealerRow = QHBoxLayout()
+        self.scoreLabel = QLabel(
+            "Wins: 0  |  Losses: 0  |  Pushes: 0"
+        )
 
-        dealerRow.addWidget(QLabel("Dealer"))
-        dealerRow.addStretch()
+        self.scoreLabel.setObjectName("scoreLabel")
+        self.scoreLabel.setAlignment(Qt.AlignmentFlag.AlignCenter)
+
+        screenLayout.addWidget(self.scoreLabel)
+
+        tablePanel = QWidget()
+        tablePanel.setObjectName("tablePanel")
+
+        tableLayout = QVBoxLayout()
+        tablePanel.setLayout(tableLayout)
+
+        tableLayout.setContentsMargins(12, 12, 12, 12)
+        tableLayout.setSpacing(6)
+
+        dealerName = QLabel("Dealer")
+        dealerName.setObjectName("handName")
+        dealerName.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
         self.dealerTotalLabel = QLabel("Total: 0")
-        dealerRow.addWidget(self.dealerTotalLabel)
+        self.dealerTotalLabel.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
-        screenLayout.addLayout(dealerRow)
+        tableLayout.addWidget(dealerName)
+        tableLayout.addWidget(self.dealerTotalLabel)
 
-        self.dealerCardsLayout = self.create_card_area(screenLayout)
+        self.dealerCardsLayout = self.create_card_area(tableLayout)
 
-        playerRow = QHBoxLayout()
+        tableLayout.addStretch()
 
-        playerRow.addWidget(QLabel("Player"))
-        playerRow.addStretch()
+        playerName = QLabel("Player")
+        playerName.setObjectName("handName")
+        playerName.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
         self.playerTotalLabel = QLabel("Total: 0")
-        playerRow.addWidget(self.playerTotalLabel)
+        self.playerTotalLabel.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
-        screenLayout.addLayout(playerRow)
+        tableLayout.addWidget(playerName)
+        tableLayout.addWidget(self.playerTotalLabel)
 
-        self.playerCardsLayout = self.create_card_area(screenLayout)
+        self.playerCardsLayout = self.create_card_area(tableLayout)
 
         self.turnLabel = QLabel("Your turn")
+        self.turnLabel.setObjectName("turnLabel")
         self.turnLabel.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
         self.resultLabel = QLabel("")
         self.resultLabel.setObjectName("resultLabel")
         self.resultLabel.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.resultLabel.setWordWrap(True)
+        self.resultLabel.setMinimumHeight(24)
 
-        screenLayout.addWidget(self.turnLabel)
-        screenLayout.addWidget(self.resultLabel)
-        screenLayout.addStretch()
+        tableLayout.addWidget(self.turnLabel)
+        tableLayout.addWidget(self.resultLabel)
+
+        screenLayout.addWidget(tablePanel, 1)
 
         actionRow = QHBoxLayout()
 
@@ -84,7 +111,10 @@ class MainWindow(QMainWindow):
         self.hitButton.setObjectName("hitButton")
 
         self.standButton = QPushButton("Stand")
+        self.standButton.setObjectName("standButton")
+
         self.newRoundButton = QPushButton("New Round")
+        self.newRoundButton.setObjectName("newRoundButton")
 
         actionRow.addWidget(self.hitButton)
         actionRow.addWidget(self.standButton)
@@ -103,11 +133,18 @@ class MainWindow(QMainWindow):
         self.setObjectName("darkWindow")
         self.setStyleSheet(self.gameStyle)
 
+        minimum = self.minimumSizeHint()
+
+        self.setMinimumSize(
+            max(440, minimum.width()),
+            max(620, minimum.height())
+        )
+
     def create_card_area(self, screenLayout):
 
         cardArea = QScrollArea()
         cardArea.setWidgetResizable(True)
-        cardArea.setFixedHeight(140)
+        cardArea.setFixedHeight(132)
 
         cardArea.setVerticalScrollBarPolicy(
             Qt.ScrollBarPolicy.ScrollBarAlwaysOff
@@ -118,6 +155,8 @@ class MainWindow(QMainWindow):
 
         cards = QHBoxLayout()
         cards.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        cards.setContentsMargins(0, 0, 0, 0)
+        cards.setSpacing(6)
 
         cardPanel.setLayout(cards)
         cardArea.setWidget(cardPanel)
@@ -143,23 +182,10 @@ class MainWindow(QMainWindow):
         self.setStyleSheet("")
         self.setStyleSheet(self.gameStyle)
 
+    def update_score(self, wins, losses, pushes):
 
-if __name__ == "__main__":
-
-    app = QApplication(sys.argv)
-
-    window = MainWindow()
-    window.initUI()
-
-    window.add_card(window.dealerCardsLayout, "??")
-    window.add_card(window.dealerCardsLayout, "K♣")
-
-    window.add_card(window.playerCardsLayout, "A♥")
-    window.add_card(window.playerCardsLayout, "8♠")
-
-    window.dealerTotalLabel.setText("Total: 10")
-    window.playerTotalLabel.setText("Total: 19")
-
-    window.show()
-
-    sys.exit(app.exec())
+        self.scoreLabel.setText(
+            "Wins: " + str(wins) +
+            "  |  Losses: " + str(losses) +
+            "  |  Pushes: " + str(pushes)
+        )
