@@ -123,7 +123,7 @@ class MainWindow(QMainWindow):
         screenLayout.addLayout(actionRow)
 
         stylePath = os.path.join(
-            os.path.dirname(__file__), "styles.qss"
+            os.path.dirname(__file__), "assets", "styles.qss"
         )
 
         with open(stylePath, encoding="utf-8") as file:
