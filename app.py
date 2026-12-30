@@ -67,9 +67,7 @@ class MainWindow(QMainWindow):
           pass
           # Show the hidden dealer card
           self.update_dealer_cards(full=True)
-          # Show who won
-          self.resultLabel.setText(str(self.game.state.result))
-          # Turn off the buttons
+          # Show the result and turn off the buttons
           self.end_round()
 
     def on_stand(self):
@@ -83,10 +81,7 @@ class MainWindow(QMainWindow):
         # Show all the dealer cards
         self.update_dealer_cards(full=True)
 
-        # Show who won
-        self.resultLabel.setText(str(self.game.state.result))
-
-        # Turn off the buttons
+        # Show the result and turn off the buttons
         self.end_round()
 
     def on_new_round(self):
@@ -162,7 +157,7 @@ class MainWindow(QMainWindow):
         # TODO: update relevant labels (reset dealer and player totals)
         # Clear the old result
         self.resultLabel.setText("")
-        
+
         # clears the outcome property so the last round's colour is removed
         self.resultLabel.setProperty("outcome", "")
         # clears the style currently applied to the result label
@@ -189,7 +184,7 @@ class MainWindow(QMainWindow):
         # Turn on the buttons
         self.hitButton.setEnabled(True)
         self.standButton.setEnabled(True)
-        
+
         # Informs the player that it's their turn on the turn label
         self.turnLabel.setText("Your turn")
 
@@ -200,25 +195,40 @@ class MainWindow(QMainWindow):
         # Turn off Hit and Stand when the round ends
         self.hitButton.setEnabled(False)
         self.standButton.setEnabled(False)
-        # if the player won or the dealer went bust, the outcome is win
-        if self.game.state.result == Result.PLAYER_WIN or self.game.state.result == Result.DEALER_BUST:
+
+        # Get the result from the game
+        result = self.game.state.result
+
+        # Choose the message and the outcome for each result
+        if result == Result.PLAYER_WIN:
+            message = "You win!"
             outcome = "win"
-        # otherwise if the dealer won or the player went bust the outcome is lose
-        elif self.game.state.result == Result.DEALER_WIN or self.game.state.result == Result.PLAYER_BUST:
+        elif result == Result.DEALER_BUST:
+            message = "Dealer went over 21. You win!"
+            outcome = "win"
+        elif result == Result.DEALER_WIN:
+            message = "Dealer wins. You lose!"
             outcome = "lose"
-        # anything left must be a tie so the outcome is push
+        elif result == Result.PLAYER_BUST:
+            message = "You went over 21. You lose!"
+            outcome = "lose"
+        # Anything left must be a tie so the outcome is push
         else:
+            message = "Push. It is a tie!"
             outcome = "push"
-            
+
+        # Show the message on the screen
+        self.resultLabel.setText(message)
+
         #sets the result labels outcome property to win lose or push so the stylesheet can pick the right colour
         self.resultLabel.setProperty("outcome", outcome)
-        
+
         # clears the style currently applied to the result label
         self.resultLabel.style().unpolish(self.resultLabel)
-        
+
         # reapplies the stylesheet to the result label so it shows the colour for the new outcome
         self.resultLabel.style().polish(self.resultLabel)
-        
+
         # It changes the turn labels text to Round over
         self.turnLabel.setText("Round over")
 
