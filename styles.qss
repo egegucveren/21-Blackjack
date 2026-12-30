@@ -1,0 +1,123 @@
+/* Main window */
+
+QMainWindow {
+    background-color: honeydew;
+}
+
+QLabel {
+    color: black;
+    font-size: 16px;
+}
+
+QLabel#title {
+    color: darkgreen;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+/* Cards */
+
+QLabel#redCard {
+    background-color: ivory;
+    color: darkred;
+    font-size: 24px;
+    border: 2px solid gray;
+    border-radius: 8px;
+}
+
+QLabel#blackCard {
+    background-color: ivory;
+    color: black;
+    font-size: 24px;
+    border: 2px solid gray;
+    border-radius: 8px;
+}
+
+QLabel#hiddenCard {
+    background-color: darkslategray;
+    color: white;
+    font-size: 24px;
+    border: 2px solid white;
+    border-radius: 8px;
+}
+
+/* Buttons */
+
+QPushButton {
+    background-color: darkslategray;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 10px;
+    border: 2px solid transparent;
+    border-radius: 6px;
+}
+
+QPushButton:hover {
+    background-color: darkolivegreen;
+}
+
+QPushButton:focus {
+    border: 2px solid gold;
+}
+
+QPushButton#hitButton {
+    background-color: gold;
+    color: black;
+}
+
+QPushButton#hitButton:hover {
+    background-color: goldenrod;
+}
+
+QPushButton#hitButton:focus {
+    border: 2px solid black;
+}
+
+QPushButton:disabled,
+QPushButton#hitButton:disabled {
+    background-color: lightgray;
+    color: dimgray;
+}
+
+/* Dark mode */
+
+QMainWindow#darkWindow {
+    background-color: darkgreen;
+}
+
+QMainWindow#darkWindow QLabel {
+    color: white;
+}
+
+QMainWindow#darkWindow QLabel#title {
+    color: gold;
+}
+
+QMainWindow#darkWindow QLabel#redCard {
+    color: darkred;
+}
+
+QMainWindow#darkWindow QLabel#blackCard {
+    color: black;
+}  
+QWidget#mainPanel {
+    background-color: honeydew;
+}
+
+QMainWindow#darkWindow QWidget#mainPanel {
+    background-color: darkgreen;
+}
+
+QScrollArea {
+    background-color: transparent;
+    border: none;
+}
+
+QWidget#cardContainer {
+    background-color: transparent;
+}
+
+QWidget#qt_scrollarea_viewport {
+    background-color: transparent;
+}
