@@ -6,9 +6,11 @@ from PyQt6.QtWidgets import (
 )
 
 from PyQt6.QtCore import Qt
+from PyQt6.QtGui import QIcon
 from card_widget import CardWidget
 
 
+# Builds the window and its widgets, app.py adds the button actions
 class MainWindow(QMainWindow):
 
     def initUI(self):
@@ -29,6 +31,7 @@ class MainWindow(QMainWindow):
 
         topRow = QHBoxLayout()
 
+        # Same width as the theme button, keeps the title centred
         emptySpace = QWidget()
         emptySpace.setFixedWidth(120)
 
@@ -36,6 +39,7 @@ class MainWindow(QMainWindow):
         heading.setObjectName("title")
         heading.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
+        # ADDITIONAL FEATURE: light/dark theme button
         self.themeButton = QPushButton("Light Mode")
         self.themeButton.setFixedWidth(120)
         self.themeButton.clicked.connect(self.change_theme)
@@ -46,6 +50,7 @@ class MainWindow(QMainWindow):
 
         screenLayout.addLayout(topRow)
 
+        # ADDITIONAL FEATURE: win/loss/push tracker
         self.scoreLabel = QLabel(
             "Wins: 0  |  Losses: 0  |  Pushes: 0"
         )
@@ -55,6 +60,7 @@ class MainWindow(QMainWindow):
 
         screenLayout.addWidget(self.scoreLabel)
 
+        # Table with both hands and the round messages
         tablePanel = QWidget()
         tablePanel.setObjectName("tablePanel")
 
@@ -105,6 +111,7 @@ class MainWindow(QMainWindow):
 
         screenLayout.addWidget(tablePanel, 1)
 
+        # Hit, Stand and New Round buttons
         actionRow = QHBoxLayout()
 
         self.hitButton = QPushButton("Hit")
@@ -115,6 +122,11 @@ class MainWindow(QMainWindow):
 
         self.newRoundButton = QPushButton("New Round")
         self.newRoundButton.setObjectName("newRoundButton")
+
+        iconPath = os.path.join(os.path.dirname(__file__), "assets")
+        self.hitButton.setIcon(QIcon(os.path.join(iconPath, "hit.svg")))
+        self.standButton.setIcon(QIcon(os.path.join(iconPath, "stand.svg")))
+        self.newRoundButton.setIcon(QIcon(os.path.join(iconPath, "new_round.svg")))
 
         actionRow.addWidget(self.hitButton)
         actionRow.addWidget(self.standButton)
@@ -133,6 +145,7 @@ class MainWindow(QMainWindow):
         self.setObjectName("darkWindow")
         self.setStyleSheet(self.gameStyle)
 
+        # Don't let the window get too small for its contents
         minimum = self.minimumSizeHint()
 
         self.setMinimumSize(
@@ -142,6 +155,7 @@ class MainWindow(QMainWindow):
 
     def create_card_area(self, screenLayout):
 
+        # Scrolls sideways when the cards don't fit
         cardArea = QScrollArea()
         cardArea.setWidgetResizable(True)
         cardArea.setFixedHeight(132)
@@ -168,6 +182,7 @@ class MainWindow(QMainWindow):
     def add_card(self, layout, card_text):
         layout.addWidget(CardWidget(card_text))
 
+    # ADDITIONAL FEATURE: switches between light and dark mode
     def change_theme(self):
 
         self.darkMode = not self.darkMode
@@ -179,9 +194,11 @@ class MainWindow(QMainWindow):
             self.setObjectName("lightWindow")
             self.themeButton.setText("Dark Mode")
 
+        # Reload the stylesheet so the new window name takes effect
         self.setStyleSheet("")
         self.setStyleSheet(self.gameStyle)
 
+    # ADDITIONAL FEATURE: shows the wins, losses and pushes so far
     def update_score(self, wins, losses, pushes):
 
         self.scoreLabel.setText(

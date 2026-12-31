@@ -32,7 +32,7 @@ QLabel#handName {
 }
 
 QLabel#scoreLabel {
-    font-size: 14px;
+    font-size: 16px;
     font-weight: bold;
 }
 
@@ -140,7 +140,7 @@ QLabel#resultLabel[outcome="win"] {
 }
 
 QLabel#resultLabel[outcome="lose"] {
-    color: lightsalmon;
+    color: peachpuff;
 }
 
 QLabel#resultLabel[outcome="push"] {

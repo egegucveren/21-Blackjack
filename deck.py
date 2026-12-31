@@ -2,6 +2,7 @@ import random
 from card import Card
 
 
+# A standard 52-card deck
 class Deck:
     def __init__(self):
         self.cards = []
@@ -12,6 +13,7 @@ class Deck:
             "8", "9", "10", "J", "Q", "K"
         ]
 
+        # One card for every suit and rank
         for suit in suits:
             for rank in ranks:
                 self.cards.append(Card(rank, suit))
@@ -23,4 +25,5 @@ class Deck:
         if not self.cards:
             raise ValueError("The deck is empty.")
 
+        # Take the top card so it can't be dealt twice
         return self.cards.pop()

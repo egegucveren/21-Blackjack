@@ -2,6 +2,7 @@ from PyQt6.QtWidgets import QLabel
 from PyQt6.QtCore import Qt
 
 
+# A label that looks like a playing card
 class CardWidget(QLabel):
 
     def __init__(self, card_text, hidden=False):
@@ -17,6 +18,7 @@ class CardWidget(QLabel):
         else:
             self.setText(card_text)
 
+            # The object name picks the card colour in styles.qss
             if "♥" in card_text or "♦" in card_text:
                 self.setObjectName("redCard")
             else:
