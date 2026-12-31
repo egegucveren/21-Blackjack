@@ -1,5 +1,5 @@
 from PyQt6.QtWidgets import QApplication
-from PyQt6.QtCore import Qt, QTimer
+from PyQt6.QtCore import Qt
 import sys
 
 # this project should use a modular approach - try to keep UI logic and game logic separate
@@ -67,16 +67,6 @@ class MainWindow(GameView):
     def on_stand(self):
         # Runs when the player clicks Stand
 
-        # No clicks while the dealer is playing
-        self.hitButton.setEnabled(False)
-        self.standButton.setEnabled(False)
-        self.newRoundButton.setEnabled(False)
-
-        # Short pause so the player can see whose turn it is
-        self.turnLabel.setText("Dealer's turn")
-        QTimer.singleShot(800, self.finish_dealer_turn)
-
-    def finish_dealer_turn(self):
         # Dealer takes their turn
         self.game.play_dealer_turn()
 
@@ -85,7 +75,6 @@ class MainWindow(GameView):
 
         # Show the result and turn off the buttons
         self.end_round()
-        self.newRoundButton.setEnabled(True)
 
     def on_new_round(self):
         # Runs when the player clicks New Round
